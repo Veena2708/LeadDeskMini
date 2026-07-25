@@ -7,6 +7,9 @@
 > LeadDesk Mini is a modern lead management application that enables businesses to capture, organize, search, and manage customer inquiries through a secure admin dashboard. Built using Flask, SQLAlchemy, Flask-Login, and deployed on Render.
 
 ---
+## 🌐 Live Demo
+
+https://leaddesk-mini-qeef.onrender.com
 
 # 🌟 Project Overview
 
