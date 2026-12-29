@@ -1,16 +1,22 @@
 import os
+import click
 from flask import Flask
-from config import DevelopmentConfig
+from config import DevelopmentConfig, ProductionConfig
 from extensions import db, login_manager
-from flask_wtf.csrf import generate_csrf
+from flask_wtf.csrf import CSRFProtect, generate_csrf
 
-def create_app(config_class=DevelopmentConfig):
+def create_app(config_class=None):
     """
     Application Factory Pattern for LeadDesk Mini.
     Initializes Flask application, binds extensions, and prepares instance folder.
     """
+    if config_class is None:
+        production = os.getenv('APP_ENV', '').lower() == 'production' or os.getenv('RENDER', '').lower() == 'true'
+        config_class = ProductionConfig if production else DevelopmentConfig
     app = Flask(__name__)
     app.config.from_object(config_class)
+    if not app.config.get('SECRET_KEY'):
+        raise RuntimeError('Set SECRET_KEY before starting the production application.')
 
     # Ensure the 'instance' folder exists for SQLite DB
     instance_path = os.path.join(app.root_path, 'instance')
@@ -19,6 +25,7 @@ def create_app(config_class=DevelopmentConfig):
     # Initialize extensions with app context
     db.init_app(app)
     login_manager.init_app(app)
+    CSRFProtect(app)
 
     # Global Context Processor to make csrf_token available in templates
     @app.context_processor
@@ -28,19 +35,43 @@ def create_app(config_class=DevelopmentConfig):
     # Import models within factory to register with SQLAlchemy
     import models
 
-    # Create Database Tables & Seed Default Admin Account
+    # Create tables. Optional operator-managed bootstrap for hosts without shell access.
     with app.app_context():
         db.create_all()
-        # Seed initial admin user if table is empty
-        if not models.User.query.filter_by(username='admin').first():
-            admin_user = models.User(
-                username='admin',
-                email='admin@leaddesk.com'
-            )
-            admin_user.set_password('admin123')
-            db.session.add(admin_user)
-            db.session.commit()
-            print("🟢 Default admin account created: admin / admin123")
+        admin_password = os.getenv("ADMIN_BOOTSTRAP_PASSWORD")
+        if admin_password:
+            if len(admin_password) < 12:
+                raise RuntimeError("ADMIN_BOOTSTRAP_PASSWORD must be at least 12 characters.")
+            username = os.getenv("ADMIN_BOOTSTRAP_USERNAME", "").strip()
+            email = os.getenv("ADMIN_BOOTSTRAP_EMAIL", "").strip()
+            if not username or not email:
+                raise RuntimeError("Set ADMIN_BOOTSTRAP_USERNAME and ADMIN_BOOTSTRAP_EMAIL.")
+            user = models.User.query.filter_by(username=username).first()
+            rotate = os.getenv("ADMIN_ROTATE_PASSWORD") == "1"
+            if user is None:
+                user = models.User(username=username, email=email)
+                user.set_password(admin_password)
+                db.session.add(user)
+                db.session.commit()
+            elif rotate and not user.check_password(admin_password):
+                user.set_password(admin_password)
+                db.session.commit()
+
+    @app.cli.command("set-admin-password")
+    @click.option("--username", prompt=True)
+    @click.option("--email", prompt=True)
+    @click.password_option()
+    def set_admin_password(username, email, password):
+        """Create an admin or rotate an existing account through the host CLI."""
+        if len(password) < 12:
+            raise click.ClickException("Use a password of at least 12 characters.")
+        user = models.User.query.filter_by(username=username).first()
+        if user is None:
+            user = models.User(username=username, email=email)
+            db.session.add(user)
+        user.set_password(password)
+        db.session.commit()
+        click.echo("Admin password updated.")
 
     @app.route('/health')
     def health_check():
@@ -207,4 +238,4 @@ def create_app(config_class=DevelopmentConfig):
 app = create_app()
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    app.run(debug=app.config['DEBUG'], port=5000)
