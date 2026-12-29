@@ -1,29 +1,21 @@
 import os
+import secrets
 
-# Base Directory of the application
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
 class Config:
-    """Base Configuration Class containing common settings."""
-    # Secret Key used for session signing and CSRF token protection
-    SECRET_KEY = os.environ.get('SECRET_KEY') or 'leaddesk-mini-super-secret-key-2026'
-    
-    # SQLite Database URI configuration
-    # Stores the database file inside the 'instance' folder
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
-        'sqlite:///' + os.path.join(BASE_DIR, 'instance', 'leaddesk.db')
-        
-    # Disable SQLAlchemy event system modification tracking to save resources
+    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL") or "sqlite:///" + os.path.join(BASE_DIR, "instance", "leaddesk.db")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = "Lax"
 
 class DevelopmentConfig(Config):
-    """Development Configuration with Debug Mode enabled."""
     DEBUG = True
-
+    # A temporary local key is acceptable for development only.
+    SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_hex(32)
 
 class ProductionConfig(Config):
-    """Production Configuration for Render deployment."""
     DEBUG = False
-    # Render provides DATABASE_URL starting with postgres://, SQLAlchemy requires postgresql://
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL', '').replace('postgres://', 'postgresql://') or Config.SQLALCHEMY_DATABASE_URI
+    SECRET_KEY = os.getenv("SECRET_KEY")
+    SESSION_COOKIE_SECURE = True
+    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL", "").replace("postgres://", "postgresql://", 1) or Config.SQLALCHEMY_DATABASE_URI
