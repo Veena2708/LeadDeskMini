@@ -1,326 +1,61 @@
-# 🚀 LeadDesk Mini
+# LeadDesk Mini
 
-### A Modern Full-Stack SaaS Lead Management Platform
+A lightweight CRM-style lead management application built during a full-stack internship screening assignment.
 
-> **Digital Heroes Internship Assignment Project**
->
-> LeadDesk Mini is a modern lead management application that enables businesses to capture, organize, search, and manage customer inquiries through a secure admin dashboard. Built using Flask, SQLAlchemy, Flask-Login, and deployed on Render.
+## Overview
 
----
-## 🌐 Live Demo
+LeadDesk Mini provides a public inquiry form and a protected dashboard for managing customer leads. It demonstrates end-to-end web development, authentication, form validation, persistence, and deployment.
 
-https://leaddesk-mini-qeef.onrender.com
+## Features
 
-# 🌟 Project Overview
+- Responsive lead capture form with server-side validation
+- Authenticated dashboard and session management
+- Lead search, filtering, status updates and deletion
+- Dashboard counts for new, contacted and converted leads
+- SQLAlchemy ORM and SQLite-based local development
+- Flask-WTF forms and CSRF protection
 
-LeadDesk Mini simulates a lightweight CRM (Customer Relationship Management) system used by growing businesses to manage incoming sales inquiries.
+## Technology
 
-Visitors can submit project requirements through a professional landing page, while authenticated administrators can securely manage those leads from a protected dashboard.
+Python · Flask · SQLAlchemy · Flask-Login · Flask-WTF · HTML · CSS · JavaScript
 
-The application focuses on clean architecture, responsive design, authentication, database management, and production deployment.
+## Local development
 
----
+1. Create and activate a Python virtual environment.
+2. Run `pip install -r requirements.txt`.
+3. Create an admin account securely: `flask --app app set-admin-password`.
+4. Run `flask --app app run`.
+5. Open the local URL shown in the terminal.
 
-# 💡 Why I Built This
+The admin command prompts for a password without echoing it. There are no default login credentials.
 
-This project was developed as part of the Digital Heroes Full Stack Development Internship assignment.
+## Deployment
 
-Instead of creating only a contact form, I wanted to build a complete lead management workflow that demonstrates both frontend and backend development skills.
+Use Gunicorn with `gunicorn app:app`, set `APP_ENV=production` and configure a unique `SECRET_KEY` in your hosting provider's private environment settings. A persistent database is recommended for production use.
 
-The goal was to simulate a real-world SaaS application capable of securely collecting customer inquiries and managing them through an authenticated admin portal.
+For a host without shell access, provision or rotate an administrator using the temporary bootstrap environment variables documented in `.env.example`. Remove these variables after verifying the new login. Keep real passwords and secrets out of Git, and never expose a database containing real customer information.
 
----
+## Repository
 
-# ⭐ Features
+https://github.com/Veena2708/LeadDeskMini
 
-## Public Website
+## Scope
 
-- Modern SaaS Landing Page
-- Responsive Design
-- Hero Section
-- Interactive Lead Capture Form
-- Client-side Validation
-- Server-side Validation
-- Flash Success Messages
+This is an educational portfolio project, not a production-hardened CRM service.
 
----
+## Author and AI assistance
 
-## Admin Dashboard
+Gummidelli Veena Sahithi — B.Tech CSE (Artificial Intelligence & Machine Learning).
 
-- Secure Login using Flask-Login
-- Password Hashing using Werkzeug
-- Protected Routes
-- View All Leads
-- Search Leads
-- Filter Leads
-- Update Lead Status
-- Delete Leads
-- Dashboard Statistics
-- Session Management
-- Logout
+AI tools assisted with UI brainstorming, debugging, CSS, documentation and this hardening proposal. The review branch contains proposed changes pending owner review and runtime validation.
 
----
+## Future improvements
 
-## Database
+- Automated unit and integration tests
+- Role-based access control and audit logging
+- Managed PostgreSQL and analytics
+- CSV export and email notifications
 
-Each submitted lead stores:
+## Before deploying this revision
 
-- ID
-- Name
-- Email
-- Budget
-- Project Requirement
-- Status
-- Created Date & Time
-
----
-
-# 🧠 Engineering Decisions
-
-Some important design decisions made during development include:
-
-- Flask was selected because it provides a lightweight and modular framework for rapid full-stack development.
-- SQLAlchemy ORM was used instead of raw SQL to improve maintainability and reduce SQL injection risks.
-- Flask-Login was implemented for secure session-based authentication.
-- Passwords are securely hashed using Werkzeug instead of storing plain-text passwords.
-- SQLite was chosen for development because it requires no additional configuration while remaining compatible with PostgreSQL through SQLAlchemy.
-- Both client-side and server-side validation were implemented to improve user experience while maintaining security.
-
----
-
-# 🛠 Tech Stack
-
-| Layer | Technologies |
-|-------|--------------|
-| Backend | Python, Flask |
-| Database | SQLite, SQLAlchemy |
-| Authentication | Flask-Login |
-| Forms | Flask-WTF |
-| Security | Werkzeug Password Hashing, CSRF Protection |
-| Frontend | HTML5, CSS3, JavaScript |
-| Deployment | Render |
-| WSGI Server | Gunicorn |
-| Version Control | Git & GitHub |
-
----
-
-# 📂 Project Structure
-
-```text
-LeadDeskMini/
-
-├── app.py
-├── config.py
-├── extensions.py
-├── models.py
-├── forms.py
-├── requirements.txt
-├── README.md
-
-├── templates/
-│   ├── base.html
-│   ├── index.html
-│   ├── login.html
-│   └── admin.html
-
-├── static/
-│   ├── css/
-│   │      style.css
-│   ├── js/
-│   │      script.js
-│   └── images/
-
-└── instance/
-```
-
----
-
-# ⚡ Local Setup
-
-## Clone Repository
-
-```bash
-git clone https://github.com/Veena2708/LeadDeskMini.git
-
-cd LeadDeskMini
-```
-
----
-
-## Create Virtual Environment
-
-### Windows
-
-```bash
-python -m venv venv
-
-venv\Scripts\activate
-```
-
-### Linux/macOS
-
-```bash
-python3 -m venv venv
-
-source venv/bin/activate
-```
-
----
-
-## Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Run Application
-
-```bash
-python app.py
-```
-
-Open:
-
-```
-http://127.0.0.1:5000
-```
-
----
-
-# 🔑 Default Admin Credentials
-
-Username
-
-```
-admin
-```
-
-Password
-
-```
-admin123
-```
-
----
-
-# 🚀 Deployment
-
-The project is deployed on **Render**.
-
-Deployment includes:
-
-- Gunicorn WSGI Server
-- Flask Production Configuration
-- Environment Variables
-- SQLite Database
-- GitHub Integration
-- Automatic Redeployment
-
----
-
-# ⭐ Project Highlights
-
-✔ Responsive SaaS Landing Page
-
-✔ Flask Full-Stack Architecture
-
-✔ SQLite Database Integration
-
-✔ SQLAlchemy ORM
-
-✔ Secure Authentication
-
-✔ Password Hashing
-
-✔ Protected Admin Dashboard
-
-✔ Search Functionality
-
-✔ Status Management
-
-✔ Lead Deletion
-
-✔ Flash Messages
-
-✔ Render Deployment
-
-✔ Mobile Responsive Design
-
----
-
-# ⚙ Challenges Faced
-
-During development I encountered several real-world engineering challenges:
-
-- Learning Flask application architecture.
-- Configuring Flask-Login authentication.
-- Designing database models using SQLAlchemy.
-- Managing sessions and protected routes.
-- Debugging routing and template errors.
-- Deploying a Flask application successfully on Render.
-- Ensuring compatibility between development and production environments.
-
-Solving these problems significantly improved my understanding of backend web development.
-
----
-
-# 🚀 Future Improvements
-
-Planned enhancements include:
-
-- Email notifications for new leads
-- Admin role management
-- Export leads to CSV and Excel
-- Interactive analytics dashboard
-- REST API for CRM integrations
-- Google OAuth Login
-- Docker support
-- PostgreSQL production database
-- Unit & Integration Testing
-- Dark/Light Theme Toggle
-
----
-
-# 🤖 AI Usage Disclosure
-
-AI tools were used to assist with brainstorming UI ideas, debugging Flask errors, refining CSS styling, and improving documentation.
-
-All application architecture decisions, feature implementation, testing, debugging, deployment, and final integration were completed and verified by me. Every AI-generated suggestion was reviewed, modified where necessary, and tested before being incorporated into the project.
-
----
-
-# 👩‍💻 Developer Reflection
-
-Developing LeadDesk Mini helped me move beyond writing individual Python programs and understand how complete web applications are designed.
-
-Through this project, I learned:
-
-- Flask application structure
-- Database design using SQLAlchemy
-- Authentication and session management
-- Responsive frontend development
-- Deployment using Render
-- Debugging and iterative development
-
-This project strengthened my confidence in building full-stack web applications and reinforced the importance of writing maintainable, secure, and user-friendly software.
-
----
-
-# 🙋 About Me
-
-**G Veena Sahithi**
-
-B.Tech – Computer Science (Artificial Intelligence & Machine Learning)
-
-Passionate about AI, Machine Learning, and Full-Stack Development.
-
-GitHub:
-https://github.com/Veena2708
-
----
-
-# 📄 License
-
-This project was developed for educational purposes as part of the Digital Heroes Internship Assignment.
+Set a unique production session key and rotate the original administrator password privately. Do not expose the demo until these steps are verified. Check that the database is backed up and contains no real customer data before using it for demonstrations.
